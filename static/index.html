@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Market Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark"></span>Mini Market Terminal</div>
+  <div class="cmd">
+    <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Find a symbol or company, then Enter to add it">
+    <div id="cmd-results" class="results" hidden></div>
+  </div>
+  <div class="clock" id="clock"></div>
+</header>
+
+<div class="chain" id="chain" aria-label="Analytical pipeline status"></div>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="group">
+      <div class="gh">Universe</div>
+      <div id="chips" class="chips"></div>
+      <label>Benchmark<span class="sbox"><input id="g-bench" value="^GSPC" autocomplete="off" spellcheck="false" placeholder="Search symbol or name"><span class="results" hidden></span></span></label>
+      <label>Lookback (years) <input id="g-years" type="number" min="1" max="15" step="1" value="3"></label>
+    </div>
+    <div class="group">
+      <div class="gh">Rates and returns</div>
+      <label>Risk-free rate (%) <input id="g-rf" type="number" step="0.05" value="4.0"></label>
+      <label>Expected returns
+        <select id="g-mu"><option value="hist">Historical mean</option><option value="capm">CAPM implied</option></select>
+      </label>
+      <label class="chk"><input id="g-short" type="checkbox"> Allow short weights</label>
+    </div>
+    <div class="group">
+      <div class="gh">Sizing and risk</div>
+      <label>Kelly multiplier
+        <select id="g-mult">
+          <option value="0.25">0.25x quarter</option><option value="0.5" selected>0.5x half</option>
+          <option value="1">1.0x full</option><option value="1.5">1.5x over-bet</option>
+        </select>
+      </label>
+      <label>VaR cap (% of value) <input id="g-cap" type="number" step="0.5" value="5"></label>
+      <label>Portfolio value <input id="g-v" type="number" step="10000" value="1000000"></label>
+    </div>
+    <button id="run-all" class="primary">Run full pipeline</button>
+    <div id="linkstate" class="linkstate"></div>
+  </aside>
+
+  <main class="main">
+    <div id="panes" class="panes"></div>
+  </main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
